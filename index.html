@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepoLens - repo to architecture map, README, deck</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="mark">R</div>
+  <div>
+    <h1>RepoLens</h1>
+    <p>Repo to architecture map, README, deck and demo script</p>
+  </div>
+  <span class="badge on">evidence mode</span>
+  <span class="badge" id="gbadge">0 nodes</span>
+</header>
+
+<div class="bar">
+  <input id="url" placeholder="https://github.com/owner/repo" spellcheck="false">
+  <button class="btn pri" id="go">Analyze</button>
+</div>
+<div class="chips">
+  <span>try:</span>
+  <button class="chip" data-demo="1">demo repo</button>
+  <button class="chip" data-repo="expressjs/express">expressjs/express</button>
+  <button class="chip" data-repo="pallets/flask">pallets/flask</button>
+</div>
+
+<div class="prog" id="prog"><div id="plabel">idle</div><div class="track"><div class="fill" id="fill"></div></div></div>
+<div class="banner" id="banner"></div>
+
+<div class="split">
+  <aside>
+    <h2>Repository</h2>
+    <div class="meta" id="meta">No repo loaded.</div>
+    <h2>Analyzed files <span class="tag" id="fcount">0</span></h2>
+    <div class="tree" id="tree"><div class="empty">file tree appears here</div></div>
+    <h2>Filtered out</h2>
+    <div class="meta" id="skip">nothing yet</div>
+    <h2>Detected stack</h2>
+    <div class="meta" id="chips">nothing detected</div>
+    <h2>Context budget</h2>
+    <div class="meter"><div class="mtrack"><div class="mfill" id="mfill"></div></div><span id="mtext">0 / 12k</span></div>
+  </aside>
+
+  <main>
+    <div class="tabs">
+      <button class="tab on" data-tab="arch">Architecture</button>
+      <button class="tab" data-tab="readme">README</button>
+      <button class="tab" data-tab="deck">Deck</button>
+      <button class="tab" data-tab="ask">Ask repo</button>
+    </div>
+
+    <section class="panel on" id="p-arch">
+      <div class="tools">
+        <button class="btn sm" id="v-svg">layered view</button>
+        <button class="btn sm" id="v-mer">mermaid</button>
+        <button class="btn sm" id="copy-mer">copy mermaid</button>
+        <span class="tag" id="layers">3 layers</span>
+      </div>
+      <div class="mstat" id="mstat">waiting for a repo</div>
+      <div class="canvas" id="canvas">
+        <div class="zoom"><button id="zin">+</button><button id="zout">-</button><button id="zrst">o</button></div>
+        <div id="svghost"><div class="empty">Map renders here. Click a module for its files.</div></div>
+      </div>
+      <div class="detail" id="detail"></div>
+      <div id="merwrap" hidden><pre class="code mermaid-code"><code id="merout"></code></pre></div>
+    </section>
+
+    <section class="panel" id="p-readme">
+      <div class="tools"><button class="btn sm" id="copy-md">copy markdown</button><button class="btn sm" id="dl-md">download .md</button><span class="tag" id="mdlen">0 lines</span></div>
+      <div class="doc" id="md"><div class="empty">README generates after analysis.</div></div>
+    </section>
+
+    <section class="panel" id="p-deck">
+      <div class="tools"><button class="btn sm" id="dl-html">export .html deck</button><span class="tag" id="slcount">0 slides</span></div>
+      <div id="stage"><div class="empty">Deck builds from the evidence graph.</div></div>
+      <div class="nav"><button class="btn sm" id="prev">prev</button><button class="btn sm" id="next">next</button><div class="dots" id="dots"></div></div>
+    </section>
+
+    <section class="panel" id="p-ask">
+      <div class="chat" id="chat"><div class="msg a">Ask what a judge would ask. Answers cite file and symbol.</div></div>
+      <div class="chips" id="sugg">
+        <button class="chip" data-q="How is authentication handled?">auth</button>
+        <button class="chip" data-q="Where does the database schema live?">schema</button>
+        <button class="chip" data-q="List the API endpoints.">endpoints</button>
+        <button class="chip" data-q="How is this deployed?">deploy</button>
+      </div>
+      <div class="ask"><input id="q" placeholder="ask about the code..."><button class="btn sm" id="askgo">send</button></div>
+    </section>
+  </main>
+</div>
+
+<footer>Tree fetched in one call, noise stripped, 28 files max. Nothing leaves this tab except GitHub calls.</footer>
+<script src="app.js"></script>
+</body>
+</html>

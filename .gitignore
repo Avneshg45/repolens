@@ -1,0 +1,7 @@
+.env
+.env.local
+.vercel
+node_modules
+.vercel
+all-code.txt
+*.backup.js
